@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2"><%= modalidade.nome_modalidade %></h1>
+  <div class="btn-toolbar mb-2 mb-md-0">
+  </div>
+</div>
+
+<div class="col py-3">
+
+  <div class="row">
+    <div class="col">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/modalidade">Modalidades</a></li>
+          <li class="breadcrumb-item active"><%= modalidade.nome_modalidade %></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+</div>
+
+<ul class="list-group">
+
+  <li class="list-group-item"> 
+    <div class="row">
+      <div class="col" style="max-width: 140px"> <b>Modalidade:</b></div>
+      <div class="col"><%= modalidade.nome_modalidade %></div>
+    </div>
+  </li>
+
+  
+  <li class="list-group-item"> 
+    <div class="row">
+      <div class="col" style="max-width: 140px"> <b>Categoria:</b></div>
+      <div class="col"><%= modalidade.categoria %> </div>
+    </div>
+  </li>
+
+  <li class="list-group-item"> 
+    <div class="row">
+      <div class="col" style="max-width: 140px"> <b>Número de Membros:</b></div>
+      <div class="col"><%= modalidade.num_membros || 0 %> </div>
+    </div>
+  </li>
+
+  <li class="list-group-item"> 
+    <div class="row">
+      <div class="col" style="max-width: 140px"> <b>Cor:</b></div>
+      <div class="col"><%= modalidade.cor %> </div>
+    </div>
+  </li>
+
+
+
+  <li class="list-group-item"> 
+    <div class="row">
+      <div class="col" style="max-width: 140px"> <b>Descrição</b></div>
+      <div class="col"><%= modalidade.descricao_modalidade %></div>
+    </div>
+  </li>
+
+</ul>

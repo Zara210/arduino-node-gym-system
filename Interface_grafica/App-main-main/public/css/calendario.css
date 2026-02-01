@@ -1,0 +1,53 @@
+.today {
+    background-color: #bed5fa !important;
+}
+ 
+.has-event {
+    background-color: #e0ebfc; 
+}
+
+/* Estilos para o alerta */
+.custom-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+    z-index: 9999;
+    text-align: center;
+}
+
+/* Estilo para o texto dentro do alerta */
+.custom-alert span {
+    font-size: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+.button-container {
+    margin-top: 20px;
+}
+
+.button-container button {
+    margin: 0 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+
+#confirmButton {
+    background-color: #eb5b5b; 
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+}

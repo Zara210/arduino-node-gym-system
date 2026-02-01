@@ -1,0 +1,85 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><%= treinador.primeiro_nome %> <%= treinador.ultimo_nome %></h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+      <!-- <div class="btn-group me-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
+      </div> -->
+    </div>
+  </div>
+  
+  <div class="col py-3">
+  
+    <div class="row">
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/treinador">Treinadores</a></li>
+            <li class="breadcrumb-item active"><%= treinador.primeiro_nome %></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  
+  </div>
+  
+  <ul class="list-group">
+  
+    <li class="list-group-item"> 
+      <div class="row">
+        <div class="col" style="max-width: 140px"> <b>Nome:</b></div>
+        <div class="col"><%= treinador.primeiro_nome %> <%= treinador.ultimo_nome %></div>
+      </div>
+    </li>
+  
+    
+    <li class="list-group-item"> 
+      <div class="row">
+        <div class="col" style="max-width: 140px"> <b>Tag ID:</b></div>
+        <div class="col"><%= treinador.tag_id %> </div>
+      </div>
+    </li>
+  
+    <li class="list-group-item"> 
+      <div class="row">
+        <div class="col" style="max-width: 140px"> <b>Data Nascimento</b></div>
+        <div class="col"><%= locals.formatDateForDisplay(treinador.data_nascimento) %></div>
+      </div>
+    </li>
+  
+    <li class="list-group-item"> 
+      <div class="row">
+        <div class="col" style="max-width: 140px"> <b>Idade:</b></div>
+        <div class="col"><%= treinador.idade %></div>
+      </div>
+    </li>
+  
+    <li class="list-group-item"> 
+      <div class="row">
+        <div class="col" style="max-width: 140px"> <b>Código Postal:</b></div>
+        <div class="col"><%= treinador.codigo_postal %></div>
+      </div>
+    </li>
+  
+    <li class="list-group-item"> 
+      <div class="row">
+        <div class="col" style="max-width: 140px"> <b>Nº Telemóvel:</b></div>
+        <div class="col"><%= treinador.n_telemovel %></div>
+      </div>
+    </li>
+
+    <li class="list-group-item"> 
+        <div class="row">
+          <div class="col" style="max-width: 140px"> <b>Especialidades:</b></div>
+          <div class="col"><%= treinador.especialidade %></div>
+        </div>
+      </li>
+  
+    <li class="list-group-item"> 
+      <div class="row">
+        <div class="col" style="max-width: 140px"> <b>Modalidade:</b></div>
+        <div class="col"><%= modalidadeCategoria %></div>
+      </div>
+    </li>
+  
+  </ul>

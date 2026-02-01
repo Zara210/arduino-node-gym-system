@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Incluindo os estilos do FullCalendar -->
+    <link rel="stylesheet" href="css/calendario.css">
+    <!-- Incluindo os estilos do FullCalendar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.css" />
+    <!-- Inclua jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+</head>
+<body>
+ 
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Calendário</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+    </div>
+</div>
+<div id="calendar" class="calendar-container"></div>
+<br>
+
+<!-- Modal Editar -->
+<div class="modal fade" id="editarTreinoModal" tabindex="-1" role="dialog" aria-labelledby="editarTreinoModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editarTreinoModalLabel">Editar Treino</h5>
+            </div>
+            <div class="modal-body">
+                <!-- Formulário para editar treino -->
+                <form id="editarTreinoForm" onsubmit="updateFormData()">
+                    <div class="form-group">
+                        <label for="modalidade_categoria">Modalidade e Categoria</label>
+                        <select class="form-select" id="modalidade_categoria" name="modalidade_categoria" required>
+                            <!-- Aqui você preencherá as opções com base nas modalidades e categorias disponíveis -->
+                            <% modalidade_categoria.forEach(function(opcao) { %>
+                                <option value="<%= opcao %>"><%= opcao %></option>
+                            <% }) %>
+                        </select>                        
+                    </div>
+                    <div class="form-group">
+                        <label for="horaInicio">Hora de Início:</label>
+                        <input type="time" class="form-control" id="horaInicio">
+                    </div>
+                    <div class="form-group">
+                        <label for="horaTermino">Hora de Término:</label>
+                        <input type="time" class="form-control" id="horaTermino">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                 <!-- Adicione um formulário para envio de dados -->
+                 <form id="atualizarTreinoform" method="POST" action="/atualizarTreino" onsubmit="updateFormData()">
+                    <input type="hidden" id="idTreinoInput" name="idTreino">
+                    <input type="hidden" id="modalidade" name="modalidade">
+                    <input type="hidden" id="categoria" name="categoria">
+                    <input type="hidden" id="horaInicioInput" name="horaInicio">
+                    <input type="hidden" id="horaTerminoInput" name="horaTermino">
+                    <button type="submit" class="btn btn-primary">Salvar mudanças</button>
+                </form>
+                <button type="button" class="btn btn-danger" id="eliminarTreino">Eliminar</button>
+                <button type="button" class="btn btn-secondary" id="fecharModaleditar" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal para adicionar treino -->
+<div class="modal fade" id="adicionarTreinoModal" tabindex="-1" role="dialog" aria-labelledby="adicionarTreinoModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="adicionarTreinoModalLabel">Adicionar Novo Treino</h5>
+            </div>
+            <div class="modal-body">
+                <!-- Formulário para adicionar novo treino -->
+                <form id="adicionarTreinoForm" method="POST" action="/addTreino" onsubmit="addNewEvent()">
+                    <div class="form-group">
+                        <label for="modalidade_categoria">Modalidade e Categoria</label>
+                        <select class="form-select" id="modalidade_categoria" name="modalidade_categoria" required>
+                            <!-- Aqui você preencherá as opções com base nas modalidades e categorias disponíveis -->
+                            <% modalidade_categoria.forEach(function(opcao) { %>
+                                <option value="<%= opcao %>"><%= opcao %></option>
+                            <% }) %>
+                        </select> 
+                    </div>
+                    <div class="form-group">
+                        <label for="novaHoraInicio">Hora de Início:</label>
+                        <input type="time" class="form-control" id="novaHoraInicio" name="horaInicio"> 
+                    </div>
+                    <div class="form-group">
+                        <label for="novaHoraTermino">Hora de Término:</label>
+                        <input type="time" class="form-control" id="novaHoraTermino" name="horaTermino">
+                    </div>
+                    <!-- Campo oculto para a data selecionada -->
+                    <input type="hidden" id="dataSelecionada" name="dataSelecionada"> 
+                </form>
+            </div>
+            <div class="modal-footer">
+                <!-- Adicione um formulário para envio de dados -->
+                <button type="submit" class="btn btn-primary" form="adicionarTreinoForm">Adicionar Treino</button>
+                <button type="button" class="btn btn-secondary" id="adicionarTreinoModal" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Alerta personalizado -->
+<div id="customAlert" class="custom-alert hidden">
+    <span id="alertMessage"></span>
+    <div class="button-container">
+        <button id="confirmButton">Confirmar</button>
+        <button id="cancelButton">Cancelar</button>
+    </div>
+</div>
+
+
+<!-- Incluindo Moment.js (se já não estiver incluído) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+
+<!-- Incluindo FullCalendar (se já não estiver incluído) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.min.js"></script>
+
+<!-- Script para inicializar o FullCalendar -->
+<script>
+    $(document).ready(function () {
+        // Inicialize o FullCalendar
+        $('#calendar').fullCalendar({
+            header: {
+                left: 'prev,today',
+                center: 'title',
+                right: 'today,next'
+            },
+            monthNames: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+            monthNamesShort: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+            dayNames: ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'],
+            dayNamesShort: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+            buttonText: {
+                today: "Hoje",
+            },
+            timeFormat: 'H:mm', 
+            
+            // Adicione a configuração para buscar eventos do servidor
+            events: '/treinos', 
+            editable: true, 
+            eventColor: 'color',
+            eventClick: function(event, jsEvent, view) {
+                $('#modalidade_categoria').val(event.modalidade_categoria);
+                $('#horaInicio').val(event.start.format('HH:mm'));
+                $('#horaTermino').val(event.end.format('HH:mm'));
+                $('#idTreinoInput').val(event.id);
+                $('#editarTreinoModal').modal('show');
+            },
+            
+            dayClick: function(date, jsEvent, view) {
+                // Converte a data para o formato YYYY-MM-DD
+                var dataSelecionada = date.format('YYYY-MM-DD');
+                
+                // Atualiza o valor do campo oculto com a data selecionada
+                $('#dataSelecionada').val(dataSelecionada);
+                
+                // Abre o modal para adicionar um novo treino
+                $('#adicionarTreinoModal').modal('show');
+            },
+
+            eventDrop: function(event, delta, revertFunc, jsEvent, ui, view) {
+                updateEventPosition(event);
+            },
+            eventMouseover: function (event, jsEvent, view) {
+                $(this).css('cursor', 'pointer');
+            },
+            eventRender: function (event, element) {
+                // Defina a cor do evento com base na cor da modalidade
+                element.css('background-color', event.color);
+                element.css('border-color', event.color);
+
+                 // Adiciona a hora de início e término ao evento
+                var eventTime = event.start.format('H:mm');
+                if (event.end) {
+                    eventTime += ' - ' + event.end.format('H:mm');
+                }
+                element.find('.fc-time').text(eventTime);
+            },
+            // Adicione a função para destacar os dias com eventos
+            eventAfterAllRender: function (view) {
+                // Recuperar todas as datas dos eventos
+                var eventsDates = $('#calendar').fullCalendar('clientEvents').map(function (event) {
+                    return event.start.format('YYYY-MM-DD');
+                });
+
+                // Destacar os dias com eventos
+                $('.fc-day').each(function () {
+                    var date = $(this).attr('data-date');
+                    if (eventsDates.includes(date)) {
+                        $(this).addClass('has-event');
+                    } else {
+                        $(this).removeClass('has-event'); 
+                    }
+                });
+
+                $('.fc-today').addClass('today');
+            }
+        });
+
+       // Recarrega a página quando o botão "Fechar" do modal de adicionar é clicado
+        $('#adicionarTreinoModal .btn-secondary').on('click', function () {
+            $('#adicionarTreinoModal').modal('hide');
+        });
+
+        // Recarrega a página quando o botão "Fechar" do modal é clicado
+        $('#fecharModaleditar').on('click', function () {
+            $('#editarTreinoModal').modal('hide');
+        });
+        
+        // Excluir evento
+        $('#eliminarTreino').on('click', function() {
+            var idTreino = $('#idTreinoInput').val();
+
+            $('#alertMessage').text('Tem certeza de que deseja excluir este treino? Esta ação não pode ser desfeita.');
+            $('#customAlert').removeClass('hidden');
+
+            // Configura o comportamento dos botões do alerta
+            $('#confirmButton').on('click', function() {
+                $.post('/eliminarTreino', { idTreino: idTreino })
+                    .done(function(response) {
+                        console.log('Evento excluído com sucesso!');
+                        $('#editarTreinoModal').modal('hide');
+                        $('#calendar').fullCalendar('refetchEvents'); // Atualiza os eventos no calendário
+                        // Oculta os botões do alerta
+                        $('.button-container').hide();
+                        $('#alertMessage').hide();
+                        $('#customAlert').hide();
+                    }) 
+                    .fail(function(xhr, status, error) {
+                        console.error('Erro ao excluir evento:', error);
+                        // Atualiza o alerta com a mensagem de erro
+                        $('#alertMessage').text('Erro ao eliminar evento. Por favor, tente novamente mais tarde.');
+                        // Oculta os botões do alerta
+                        $('.button-container').hide();
+                        setTimeout(function(){
+                        $('#customAlert').addClass('hidden');
+                            }, 2000);
+                    });
+            });
+
+            $('#cancelButton').on('click', function() {
+                // Oculta o alerta
+                $('#customAlert').addClass('hidden');
+            });
+        });
+
+    });
+
+    // Função para atualizar os valores do formulário antes de enviar
+    function updateFormData() {
+        var modalidade_categoria = $('#modalidade_categoria').val();
+        var horaInicio = $('#horaInicio').val();
+        var horaTermino = $('#horaTermino').val();
+        
+        // Divide a modalidade e categoria combinadas
+        var modalidade = modalidade_categoria.split(' - ')[0];
+        var categoria = modalidade_categoria.split(' - ')[1];
+        
+        // Atualiza os valores dos campos ocultos no formulário
+        $('#modalidade').val(modalidade);
+        $('#categoria').val(categoria);
+        $('#horaInicioInput').val(horaInicio);
+        $('#horaTerminoInput').val(horaTermino);
+    }
+
+
+
+    // Função para atualizar a posição do evento na base de dados
+    function updateEventPosition(event) {
+        var idTreino = event.id;
+        var novaDataInicio = event.start.format('YYYY-MM-DD'); 
+        
+        // Aqui envia uma solicitação para o servidor para atualizar a posição do evento na base de dados
+        $.post('/atualizarPosicaoTreino', { idTreino: idTreino, novaDataInicio: novaDataInicio })
+            .done(function(response) {
+                console.log('Treino movido com sucesso!');
+            })
+            .fail(function(xhr, status, error) {
+                console.error('Erro ao mover evento:', error);
+                revertFunc(); // Reverte a posição do evento se ocorrer um erro
+            });
+    }
+</script>
+
+</body>
+</html>

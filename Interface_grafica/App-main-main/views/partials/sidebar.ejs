@@ -1,0 +1,76 @@
+<nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+    <!-- Container da barra lateral com posicionamento fixo e espaço superior fixo -->
+    <div class="position-sticky pt-3 sidebar-sticky">
+        <!-- Lista não ordenada (ul) para os itens de navegação -->
+        <ul class="nav flex-column">
+            <!-- Item de navegação para socios -->
+            <li class="nav-item">
+                <a class="nav-link " aria-current="page" href="/socio">
+                    <!-- Ícone Bootstrap (bi) para uma pessoa -->
+                    <i class="bi bi-people"></i>
+                    Sócios
+                </a>
+            </li>
+            <!-- Item de navegação para treinadores -->
+            <li class="nav-item">
+                <a class="nav-link " aria-current="page" href="/treinador">
+                    <!-- Ícone Bootstrap (bi) para uma pessoa -->
+                    <i class="bi bi-people"></i>
+                    Treinadores
+                </a>
+            </li>
+            <li class="nav-item">
+                  <!-- Item de navegação para modalidades -->
+                <a class="nav-link" href="/modalidade">
+                    <!-- Ícone Bootstrap para uma interrogação -->
+                    <i class="bi bi-person-arms-up"></i>
+                    Modalidades
+                </a>
+            </li>
+             <!-- Item de navegação para registros de acesso -->
+             <li class="nav-item">
+                <!-- Corrija o link para a rota correta que renderiza a página de registros -->
+                <a class="nav-link" href="/registros">
+                    <!-- Ícone Bootstrap para uma lista -->
+                    <i class="bi bi-card-list"></i>
+                    Registros de acesso
+                </a>
+            </li>
+            <li class="nav-item">
+                <!-- Item de navegação para dias de treino -->
+                <a class="nav-link" href="/dia_treino">
+                    <!-- Ícone Bootstrap para um calendario -->
+                    <i class="bi bi-calendar4-week"></i>
+                    Criar treinos
+                </a>
+            </li>
+            <li class="nav-item">
+                <!-- Item de navegação para dias de treino -->
+                <a class="nav-link" href="/calendar">
+                    <!-- Ícone Bootstrap para um calendario -->
+                    <i class="bi bi-calendar3"></i>
+                        Calendário
+                </a>
+        </ul>
+    </div>
+</nav>
+
+ <!-- Script pra deixar ativo o item de navegação escolhido  -->
+<script>
+    // Obtém a URL atual da página
+    var url = window.location.pathname;
+
+    // Obtém todos os links de navegação no menu
+    var navLinks = document.querySelectorAll('.nav-link');
+
+    // Itera sobre todos os links de navegação
+    for (var i = 0; i < navLinks.length; i++) {
+        var link = navLinks[i];
+        // Se a URL do link corresponder à URL atual
+        if (link.getAttribute('href') === url) {
+            // Adiciona a classe 'active' ao item do menu 
+            link.classList.add('active');
+        }
+    }
+</script>
+

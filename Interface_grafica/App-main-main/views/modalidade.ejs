@@ -1,0 +1,137 @@
+<!-- Cabeçalho -->
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">Modalidades</h1>
+  <!-- Botão para adicionar nova modalidade -->
+  <div class="btn-toolbar mb-2 mb-md-0">
+      <div class="btn-group me-2">
+          <a href="/modalidades/add" class="btn btn-sm btn-outline-secondary">+ Nova modalidade</a>
+      </div>
+  </div>
+</div>
+
+<% message.forEach(element => { %>
+    <!-- Alerta de sucesso com botão de fechar -->
+    <div class="d-flex justify-content-between alert alert-success alert-dismissable fade show" role="alert">
+        <%= element %> <!-- Conteúdo da mensagem -->
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> <!-- Botão de fechar o alerta -->
+    </div>
+  <% }) %>
+
+<!-- Tabela de modalidades -->
+<div class="table-responsive">
+  <% if (modalidades != "") { %>
+    
+  <table id="ModalidadeTable" class="table table-striped table-sm">
+      <thead>
+          <tr>
+            <th scope="col" style="display: flex; align-items: center;">Modalidade
+              </th>              
+              <th scope="col" >Categoria
+              </th>
+              <th scope="col" style="display: flex; align-items: center;">NºMembros
+                <% if (sortField === 'num_membros') { %>
+                  <% if (sortOrder === 'desc') { %>
+                    <a href="?sort=num_membros&order=asc"><i class="bi bi-caret-down-fill"></i></a>
+                  <% } else { %>
+                    <a href="?sort=num_membros&order=desc"><i class="bi bi-caret-up-fill"></i></a>
+                  <% } %>
+                <% } else { %>
+                  <a href="?sort=num_membros&order=desc"><i class="bi bi-caret-down-fill"></i></a>
+                <% } %>
+              </th>
+              
+              <th scope="col">Descrição<a href=""></a></th> 
+              <th scope="col" class="text-end">Ações</th>
+          </tr>
+      </thead>
+      <tbody>
+          <% modalidades.forEach(element => { %>
+              <tr class="align-middle">
+                  <td><%= element.nome_modalidade %></td>
+                  <td><%= element.categoria %></td>
+                  <td><%= element.num_membros %></td>
+                  <td><%= element.descricao_modalidade %></td>
+                  <td class="text-end">
+                      <!-- Botões de ação -->
+                      <div class="d-flex flex-row justify-content-end gap-2">
+                          <a href="/modalidades/view/<%= element.id_modalidade %>" type="button" class="btn btn-primary btn-small">
+                              <i class="bi bi-eye"></i>
+                          </a>
+                          <a href="/modalidades/edit/<%= element.id_modalidade %>" type="button" class="btn btn-warning btn-small">
+                              <i class="bi bi-pencil"></i>
+                          </a>
+                          <!-- Botão de exclusão com modal de confirmação -->
+                          <button type="button" class="btn btn-danger btn-small" data-bs-toggle="modal" data-bs-target="#deleteModal<%= element.id_modalidade %>">
+                            <i class="bi bi-trash"></i>
+                          </button>
+                          <!-- Modal de confirmação para exclusão -->
+                          <div class="modal fade" tabindex="-1" role="dialog" id="deleteModal<%= element.id_modalidade %>">
+                              <div class="modal-dialog" role="document">
+                                  <div class="modal-content">
+                                      <div class="modal-header">
+                                          <div class="modal-title">Remover modalidade.</div>
+                                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                      </div>
+                                      <div class="modal-body text-start">
+                                          <p>
+                                              Remover modalidade <%= element.nome_modalidade %>.<br/>
+                                              Tem a certeza?
+                                          </p>
+                                      </div>
+                                      <div class="modal-footer">
+                                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                                          <!-- Formulário de exclusão -->
+                                          <form action="/modalidades/edit/<%= element.id_modalidade %>?_method=DELETE" method="POST" class="position-relative">
+                                              <button type="submit" class="btn btn-primary">Sim, Remover modalidade</button>
+                                          </form>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </td>
+              </tr>
+          <% }) %>
+      </tbody>
+  </table>
+  <% } else { %>
+    <h2>Sem resulatdos.</h2>
+  <% } %> 
+</div>
+
+<!-- Paginação -->
+<% if (modalidades.length) { %>
+  <nav aria-label="Dashboard Pagination">
+      <ul class="pagination justify-content-center mt-0">
+          <% if (currentPage == 1) { %>
+              <li class="page-item disabled"><a href="#" class="page-link">Primeira</a></li>
+          <% } else { %>
+              <li class="page-item"><a href="/modalidade?page=1&sort=<%= sortField %>&order=<%= sortOrder %>" class="page-link">Primeira</a></li>
+          <% } %>
+
+          <% var i = (Number(currentPage) > 5 ? Number(currentPage) - 4 : 1) %>
+          <% if(i !== 1) { %>
+              <li class="page-item disabled"><a href="#" class="page-link">...</a></li>
+          <% } %>
+          <% for(; i <= (Number(currentPage) + 4) && i <= totalPages; i++ ) { %>
+              <% if (i == currentPage) { %>
+                  <li class="page-item disabled"><a href="#" class="page-link"><%= i %></a></li>
+              <% } else { %>
+                  <li class="page-item"><a href="/modalidade?page=<%= i %>&sort=<%= sortField %>&order=<%= sortOrder %>" class="page-link"><%= i %></a></li>
+              <% } %>
+              <% if (i == Number(currentPage) + 4 && i < totalPages) { %>
+                  <li class="page-item disabled"><a href="#" class="page-link">...</a></li>
+              <% } %>
+          <% } %>
+          <% if (currentPage == totalPages) { %>
+              <li class="page-item disabled"><a href="#" class="page-link">Última</a></li>
+          <% } else { %>
+              <li class="page-item"><a href="/modalidade?page=<%= totalPages %>&sort=<%= sortField %>&order=<%= sortOrder %>" class="page-link">Última</a></li>
+          <% } %>
+      </ul>
+  </nav>
+<% } %>
+
+   
+  
+  

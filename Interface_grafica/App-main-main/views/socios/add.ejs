@@ -1,0 +1,145 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Adicionar Sócio</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#infoModal">?</button>
+        </div>
+    </div>
+  </div>
+
+
+  <% message.forEach(element => { %>
+    <!-- Alerta de sucesso com botão de fechar -->
+    <div class="d-flex justify-content-between alert alert-success alert-dismissable fade show" role="alert">
+        <%= element %> <!-- Conteúdo da mensagem -->
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> <!-- Botão de fechar o alerta -->
+    </div>
+  <% }) %>
+  
+  <div class="col py-3">
+    <div class="row">
+        <div class="col">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/socio">Sócios</a></li>
+                    <li class="breadcrumb-item active">Novo sócio</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+  </div>
+  
+  <form action="/socios/add" method="POST">
+  
+    <div class="row form-group mb-4">
+        <div class="col">
+            <label for="firstName">Primeiro Nome</label>
+            <input type="text" class="form-control" id="firstName" name="firstName" value="" placeholder="Primeiro Nome" required>
+        </div>
+  
+        <div class="col">
+            <label for="lastName">Último Nome</label>
+            <input type="text" class="form-control" id="lastName" name="lastName" value="" placeholder="Último Nome" required>
+        </div>
+    </div>
+  
+    <div class="row form-group mb-2">
+  
+        <div class="col">
+            <label for="tag_id">Tag ID</label>
+            <input type="text" class="form-control mb-4" id="tag_id" name="tag_id" value="" placeholder="Tag ID" required>
+        </div>
+  
+        <div class="col">
+            <label for="data_nascimento">Data Nascimento</label>
+            <input type="date" class="form-control" id="data_nascimento" name="data_nascimento" value="" placeholder="Data Nascimento" required>
+        </div>
+  
+        <div class="col">
+            <label for="codigo_postal">Código Postal</label>
+            <input type="text" class="form-control" id="codigo_postal" name="codigo_postal" value="" placeholder="Código postal" required>
+        </div>
+  
+        <div class="col">
+            <label for="numero_telemovel">Nº Telemóvel</label>
+            <input type="text" class="form-control" id="numero_telemovel" name="numero_telemovel" value="" placeholder="Número telemóvel" required>
+        </div>
+    </div>
+     <div class="row form-group mb-4">
+      <div class="col-md-12">
+          <label for="modalidade_categoria">Modalidade e Categoria</label>
+          <div id="modalidade_fields" class="d-flex flex-wrap">
+              <div class="modalidade-row mb-3 me-3">
+                  <select class="form-select" name="modalidade_categoria[]" required>
+                      <% modalidade_categoria.forEach(function(opcao) { %>
+                      <option value="<%= opcao %>"><%= opcao %></option>
+                      <% }) %>
+                  </select>
+              </div>
+          </div>
+      </div>
+      <div class="form-group mb-4">
+        <div class="row">
+            <div class="col">
+                <button type="button" class="btn btn-sm btn-primary me-2" onclick="addModalidadeField()">Adicionar Modalidade</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="removeLastModalidadeField()">Remover Modalidade</button>
+            </div>
+        </div>
+    </div>
+    
+      
+    </div>
+    <div class="form-group mb-4">
+        <button type="submit" class="btn btn-primary">Adicionar sócio</button>
+    </div>
+  
+  </form>
+  
+  <!-- Modal -->
+  <div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="infoModalLabel">Ajuda</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Texto explicativo -->
+                <p>Esta pagina serve para adiconar mais um/a socio/a, preencha os campos para cira um/a socio/a</p>
+            </div>
+            <div class="modal-footer">
+                <!-- Botão para fechar o modal -->
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+      </div>
+    </div>
+    
+<script>
+    function addModalidadeField() {
+        const modalidadeFields = document.getElementById('modalidade_fields');
+        const newModalidadeField = document.createElement('div');
+        newModalidadeField.classList.add('modalidade-row', 'mb-2', 'me-3');
+        newModalidadeField.innerHTML = `
+            <select class="form-select" name="modalidade_categoria[]" required>
+                <% modalidade_categoria.forEach(function(opcao) { %>
+                <option value="<%= opcao %>"><%= opcao %></option>
+                <% }) %>
+            </select>
+        `;
+        modalidadeFields.appendChild(newModalidadeField);
+    }
+
+    function removeLastModalidadeField() {
+    const modalidadeFields = document.getElementById('modalidade_fields');
+    // Verificar se há mais de uma caixa de seleção de modalidade
+    if (modalidadeFields.childElementCount > 1) {
+        const lastModalidadeField = modalidadeFields.lastElementChild;
+        if (lastModalidadeField) {
+            modalidadeFields.removeChild(lastModalidadeField);
+        }
+    }
+}
+
+</script>
+  

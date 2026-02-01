@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-between flex-wrap flex-md nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">Nova Modalidade</h1>
+  <div class="btn-toolbar mb-2 mb-md 0">
+    <div class="btn-group me-2">
+      <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#infoModal">?</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="col py-3">
+  <div class="row">
+    <div class="col">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/modalidade">Modalidades</a></li>
+          <li class="breadcrumb-item active">Nova modalidade</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+</div>
+
+<% message.forEach(element => { %>
+  <!-- Alerta de sucesso com botão de fechar -->
+  <div class="d-flex justify-content-between alert alert-success alert-dismissable fade show" role="alert">
+      <%= element %> <!-- Conteúdo da mensagem -->
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> <!-- Botão de fechar o alerta -->
+  </div>
+  <% }) %>
+
+
+
+<form action="/modalidades/add" method="POST">
+
+  <div class="row form-group mb-4">
+    <div class="col">
+      <label for="firstName">Nome da modalidade</label>
+      <input type="text" class="form-control" id="modalidade" name="modalidade" value="" placeholder="Nome da modalidade" required>
+    </div>
+
+    <div class="col">
+      <label for="lastName">Categoria</label>
+      <input type="text" class="form-control" id="categoria" name="categoria" value="" placeholder="Categoria" required>
+    </div>
+
+    <div class="col">
+      <label for="cor">Cor</label>
+      <input type="color" class="form-control" id="cor" name="cor" value="#6e9fe9">
+    </div>
+
+  </div>
+
+  <div class="form-group mb-4">
+    <label for="descricao_modalidade">Descrição</label>
+    <textarea class="form-control" name="descricao_modalidade" id="descricao_modalidade" cols="30" rows="12" placeholder="Descrição da modalidade"></textarea>
+  </div>
+
+
+  <div class="form-group mb-4">
+    <button type="submit" class="btn btn-primary">Adicionar modalidade</button>
+  </div>
+
+</form>
+
+
+<!-- Modal -->
+<div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="infoModalLabel">Ajuda</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Texto explicativo -->
+        <p>Esta pagina serve para adiconar uma modalidade, preencha os campos para criar uma nova modalidade</p>
+      </div>
+      <div class="modal-footer">
+        <!-- Botão para fechar o modal -->
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
